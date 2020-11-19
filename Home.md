@@ -15,7 +15,7 @@ Other sections:
 * Installation
 * Testing
 * Development/Contributing
-* History
+* [History](https://github.com/jfuruness/lib_bgp_data/wiki/History)
 * [Credits](https://github.com/jfuruness/lib_bgp_data/wiki/Credits)
 * [License](https://github.com/jfuruness/lib_bgp_data/blob/master/LICENSE)
 * [New Hires](https://github.com/jfuruness/lib_bgp_data/wiki/New-Hires)
