@@ -1,1 +1,1 @@
-[lib\_bgp\_data](#https://github.com/jfuruness/lib_bgp_data/wiki)
+[lib\_bgp\_data](https://github.com/jfuruness/lib_bgp_data/wiki)
