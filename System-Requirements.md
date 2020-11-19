@@ -1,6 +1,6 @@
 [lib\_bgp\_data](https://github.com/jfuruness/lib_bgp_data/wiki)
 
-[lib\_bgp\_data](https://github.com/jfuruness/lib_bgp_data/wiki/Installation)
+[Installation](https://github.com/jfuruness/lib_bgp_data/wiki/Installation)
 
 You will need a database running the latest version of Postgres and python3.8. This software also has only ever been tested on Ubuntu.
 
