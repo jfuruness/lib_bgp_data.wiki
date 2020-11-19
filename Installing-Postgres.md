@@ -5,6 +5,7 @@
 To find how to install the latest version of PostgreSQL, you are going to need to google it (since anything I post here will soon be out of date).
 
 After PostgreSQL is installed, you should run:
+
 NOTE: change 13 to your version number
 
 ```bash
