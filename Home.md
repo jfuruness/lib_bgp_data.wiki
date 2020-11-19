@@ -1,0 +1,23 @@
+# lib\_bgp\_data
+*Disclaimer: We are shooting for a stable release in February, 2021. We know there are a lot of features to be added, and functionality to be fixed/tested. Please bear with us until then*
+
+This package has a lot of different functionalities for downloading, parsing, and analyzing different aspects of inter-domain routing security, Border Gateway Protocol (BGP), and Route Origin Validation (ROV).
+
+Modules contained within this package:
+1. Extrapolator: Accurately predicts the local RIB of any AS
+2. Forecast: Accurately predicts the impact of ROV at any AS
+3. Simulator: Simulates attack and defend scenarios, particularly for ROV++
+4. Wrappers: Contains wrappers for some other programs
+5. Collectors: Contains collectors that perform ETL (web scraping into db)
+6. Utils: Contains database functionality, and functions useful everywhere
+
+Other sections:
+* Installation
+* Testing
+* Development/Contributing
+* History
+* Credits
+* License
+* New Hires
+* Todo and Possible Future Improvements
+* FAQ
