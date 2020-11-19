@@ -20,4 +20,4 @@ Other sections:
 * License
 * New Hires
 * Todo and Possible Future Improvements
-* FAQ
+* FAQ(https://github.com/jfuruness/lib_bgp_data/wiki/FAQ)
