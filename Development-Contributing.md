@@ -2,7 +2,9 @@
 
 1. Fork it! (or if you are a contributor, clone it)
 2. Create your feature branch: `git checkout -b my-new-feature`
-3. Make your changes. To add a submodule, see: [How to Add a Submodule](#how-to-add-a-submodule)
+3. Make your changes. Confused? See:
+    * How to add a module
+    * How to add a collector
 4. Make your code pep8 compliant
 5. Document changes in [history](https://github.com/jfuruness/lib_bgp_data/wiki/History)
 6. Document changes in [wiki](https://github.com/jfuruness/lib_bgp_data/wiki)
