@@ -9,7 +9,8 @@ Modules contained within this package:
 3. Simulator: Simulates attack and defend scenarios, particularly for ROV++
 4. Wrappers: Contains wrappers for some other programs
 5. Collectors: Contains collectors that perform ETL (web scraping into db)
-6. Utils: Contains database functionality, and functions useful everywhere
+6: Database: Contains database functionality
+7. Utils: Contains logging and functions useful everywhere
 
 Other sections:
 * [Installation](https://github.com/jfuruness/lib_bgp_data/wiki/Installation)
