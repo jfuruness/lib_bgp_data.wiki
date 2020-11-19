@@ -12,7 +12,7 @@ Modules contained within this package:
 6. Utils: Contains database functionality, and functions useful everywhere
 
 Other sections:
-* Installation
+* [Installation](https://github.com/jfuruness/lib_bgp_data/wiki/Installation)
 * [Testing](https://github.com/jfuruness/lib_bgp_data/wiki/Testing)
 * [Development/Contributing](https://github.com/jfuruness/lib_bgp_data/wiki/Development-Contributing)
 * [History](https://github.com/jfuruness/lib_bgp_data/wiki/History)
