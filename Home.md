@@ -18,6 +18,6 @@ Other sections:
 * History
 * Credits
 * License
-* New Hires
+* [New Hires](https://github.com/jfuruness/lib_bgp_data/wiki/New-Hires)
 * [Todo and Possible Future Improvements](https://github.com/jfuruness/lib_bgp_data/wiki/TODO-Possible-Future-Improvements)
 * [FAQ](https://github.com/jfuruness/lib_bgp_data/wiki/FAQ)
