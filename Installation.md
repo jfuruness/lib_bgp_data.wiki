@@ -1,7 +1,32 @@
-1. You must get the following dependencies:
+[lib\_bgp\_data](https://github.com/jfuruness/lib_bgp_data/wiki)
+
+1. Ensure you meet the following [System Requirements](https://github.com/jfuruness/lib_bgp_data/wiki/System-Requirements)
+
+2. You must get the following dependencies:
 ```bash
 sudo apt-get install python-psycopg2
 sudo apt-get install libpq-dev
 ```
 
-2. You must install the latest version of Postgresql
+3. You must [install the latest version of Postgresql](https://github.com/jfuruness/lib_bgp_data/wiki/Installing-Postgres)
+
+4. Download and install python3.8 and up
+
+5. If you are on a machine that has SELinux, you are going to need to run this in a [python environment](https://github.com/jfuruness/lib_bgp_data/wiki/Python-Environments).
+
+6. To install
+
+   * for development:
+```bash
+git clone https://github.com/jfuruness/lib_bgp_data.git
+cd lib_bgp_data
+pip3 install wheel --upgrade
+python3 setup.py develop
+```
+   * For permanent install
+```bash
+pip3 install wheel --upgrade
+pip3 install lib_bgp_data --upgrade
+```
+
+7. Optional [testing](https://github.com/jfuruness/lib_bgp_data/wiki/Testing) that will take a while
