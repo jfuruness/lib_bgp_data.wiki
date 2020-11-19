@@ -13,7 +13,7 @@ Modules contained within this package:
 
 Other sections:
 * Installation
-* Testing
+* [Testing](https://github.com/jfuruness/lib_bgp_data/wiki/Testing)
 * [Development/Contributing](https://github.com/jfuruness/lib_bgp_data/wiki/Development-Contributing)
 * [History](https://github.com/jfuruness/lib_bgp_data/wiki/History)
 * [Credits](https://github.com/jfuruness/lib_bgp_data/wiki/Credits)
