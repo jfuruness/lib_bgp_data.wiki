@@ -1,6 +1,6 @@
 [lib\_bgp\_data](https://github.com/jfuruness/lib_bgp_data/wiki)
 
-[lib\_bgp\_data](https://github.com/jfuruness/lib_bgp_data/wiki/utils)
+[Utils](https://github.com/jfuruness/lib_bgp_data/wiki/utils)
 
 Below is a quick list of functions that might be helpful. For more in depth explanations please view the utils file and the functions themselves:
 * Pool: A Context manager for multiprocessing pathos pools
