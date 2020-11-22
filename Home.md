@@ -8,7 +8,7 @@ Modules contained within this package:
 2. Forecast: Accurately predicts the impact of ROV at any AS
 3. Simulator: Simulates attack and defend scenarios, particularly for ROV++
 4. Wrappers: Contains wrappers for some other programs
-5. Collectors: Contains collectors that perform ETL (web scraping into database)
+5. [Collectors](https://github.com/jfuruness/lib_bgp_data/wiki/Collectors): Contains collectors that perform ETL (web scraping into database)
 6. Database: Contains database functionality
 7. Utils: Contains logging and functions useful everywhere
 
