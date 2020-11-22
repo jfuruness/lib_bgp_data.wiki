@@ -10,7 +10,7 @@ Modules contained within this package:
 4. Wrappers: Contains wrappers for some other programs
 5. [Collectors](https://github.com/jfuruness/lib_bgp_data/wiki/Collectors): Contains collectors that perform ETL (web scraping into database)
 6. Database: Contains database functionality
-7. Utils: Contains logging and functions useful everywhere
+7. [Utils](https://github.com/jfuruness/lib_bgp_data/wiki/utils): Contains logging and functions useful everywhere
 
 Other sections:
 * [Installation](https://github.com/jfuruness/lib_bgp_data/wiki/Installation)
