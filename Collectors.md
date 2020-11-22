@@ -10,4 +10,4 @@ Below are the collectors we have thus far, and a short description of each (with
 * [ROAs](https://github.com/jfuruness/lib_bgp_data/wiki/ROAs-Parser): Downloads public ROAs
 * [BGPStream Website](https://github.com/jfuruness/lib_bgp_data/wiki/BGPStream-Website-Parser): Downloads BGPMon public hijackings, Leaks, and Outages
 * [CDN Whitelist](https://github.com/jfuruness/lib_bgp_data/wiki/CDN-Whitelist-Parser): Downloads ASNs that belong to CDNs
-* Blacklists: Downloads ASN and prefix blacklists from multiple sources
+* [Blacklists](https://github.com/jfuruness/lib_bgp_data/wiki/Blacklists): Downloads ASN and prefix blacklists from multiple sources
