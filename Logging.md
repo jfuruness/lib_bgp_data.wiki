@@ -2,9 +2,6 @@
 
 [Utils](https://github.com/jfuruness/lib_bgp_data/wiki/utils)
 
-   * [Description](#logging-description)
-   * [Design Choices](#logging-design-choices)
-
 # Logging Description
 
 In utils there is a file called logger.py. In this file there is a config_logging function with inputs as to the section in the config to run from, and the level of the logging. This will configure the logging to the standard out and to a file in /var/log/lib_bgp_data/.
