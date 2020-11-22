@@ -10,7 +10,8 @@ Below are the collectors we have thus far, and a short description of each (with
 * [ROAs](https://github.com/jfuruness/lib_bgp_data/wiki/ROAs-Parser): Downloads public ROAs
 * [BGPStream Website](https://github.com/jfuruness/lib_bgp_data/wiki/BGPStream-Website-Parser): Downloads BGPMon public hijackings, Leaks, and Outages
 * [CDN Whitelist](https://github.com/jfuruness/lib_bgp_data/wiki/CDN-Whitelist-Parser): Downloads ASNs that belong to CDNs
-* [Blacklists](https://github.com/jfuruness/lib_bgp_data/wiki/Blacklists): Downloads ASN and prefix blacklists from multiple sources
-* [AS Rank](https://github.com/jfuruness/lib_bgp_data/wiki/AS-Rank): Parses AS Rank data
+* [Blacklists](https://github.com/jfuruness/lib_bgp_data/wiki/Blacklists-Parser): Downloads ASN and prefix blacklists from multiple sources
+* [AS Rank](https://github.com/jfuruness/lib_bgp_data/wiki/AS-Rank-Parser): Parses AS Rank data
 * [Hurricane](https://github.com/jfuruness/lib_bgp_data/wiki/Hurricane-Parser): Parses Hurricane data
-* [ASN Lookup](https://github.com/jfuruness/lib_bgp_data/wiki/ASN-Lookup): Parses country, continent, holding organization of an ASN
+* [ASN Metadata](https://github.com/jfuruness/lib_bgp_data/wiki/ASN-Metadata-Parser): Parses country, continent, holding organization of an ASN
+* [Historical ROAs](https://github.com/jfuruness/lib_bgp_data/wiki/Historical-ROAs-Parser): Parses historical ROA information
