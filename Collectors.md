@@ -10,3 +10,4 @@ Below are the collectors we have thus far, and a short description of each (with
 * ROAs: Downloads public ROAs
 * BGPStream Website: Downloads BGPMon public hijackings, Leaks, and Outages
 * CDN Whitelist: Downloads ASNs that belong to CDNs
+* Blacklists: Downloads ASN and prefix blacklists from multiple sources
