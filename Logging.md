@@ -24,6 +24,6 @@ nothing gets recorded. The levels are, in order top to bottom:
         logging.NOTSET
 
 # Logging Design Choices
-    * A catch all error catcher is no longer used, instead if a parser errors the exception is logged
-    * logging will deadlock in parallel processes and must be disabled
-    * config_logging is designed so that logging can never be configured twice
+* A catch all error catcher is no longer used, instead if a parser errors the exception is logged
+* logging will deadlock in parallel processes and must be disabled
+* config_logging is designed so that logging can never be configured twice
