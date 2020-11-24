@@ -7,10 +7,8 @@ Modules contained within this package:
 1. Extrapolator: Accurately predicts the local RIB of any AS
 2. Forecast: Accurately predicts the impact of ROV at any AS
 3. Simulator: Simulates attack and defend scenarios, particularly for ROV++
-4. Wrappers: Contains wrappers for some other programs
-5. [Collectors](https://github.com/jfuruness/lib_bgp_data/wiki/Collectors): Contains collectors that perform ETL (web scraping into database)
-6. Database: Contains database functionality
-7. [Utils](https://github.com/jfuruness/lib_bgp_data/wiki/utils): Contains logging and functions useful everywhere
+4. [Collectors](https://github.com/jfuruness/lib_bgp_data/wiki/Collectors): Contains collectors that perform ETL (web scraping into database)
+5. [Utils](https://github.com/jfuruness/lib_bgp_data/wiki/utils): Contains database, logging and functions useful everywhere
 
 Other sections:
 * [Installation](https://github.com/jfuruness/lib_bgp_data/wiki/Installation)
