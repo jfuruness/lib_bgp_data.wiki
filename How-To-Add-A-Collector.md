@@ -17,7 +17,7 @@ Now that you have a general sense of how to run a collector, let's take a look a
 
 Now cd into your new folder. We will work from here to create your new collector.
 
-Let's first look at the __init__.py file. Please include the formatting for python files as it is included here, which follows the pep8 standards. To easily check pep8, if you are using vim you can install flake8. Note that your docstring should link back to your wiki page. The wiki page should have the following:
+Let's first look at the \_\_init\_\_.py file. Please include the formatting for python files as it is included here, which follows the pep8 standards. To easily check pep8, if you are using vim you can install flake8. Note that your docstring should link back to your wiki page. The wiki page should have the following:
 
 1. Short Description
 2. Long Description
@@ -25,9 +25,9 @@ Let's first look at the __init__.py file. Please include the formatting for pyth
 4. Table Schemas (if any)
 5. Design Choices
 
-If you are not familiar with __init__.py, this is a file that denotes what folders above this folder can see. You can have hundreds of files in your folder, but if you only import one class in this file then your folder will hide the rest. Anything that should be used outside your specific folder should be imported in the __init__.py file. For example, ROAs_Parser might be used outside that specific folder, but other classes inside the folder are not, so they are not in the __init__.py file.
+If you are not familiar with \_\_init\_\_.py, this is a file that denotes what folders above this folder can see. You can have hundreds of files in your folder, but if you only import one class in this file then your folder will hide the rest. Anything that should be used outside your specific folder should be imported in the \_\_init\_\_.py file. For example, ROAs_Parser might be used outside that specific folder, but other classes inside the folder are not, so they are not in the \_\_init\_\_.py file.
 
-Now lets take a look at the roas_parser. Aside from the stuff at the top which is similar to the __init__.py file, the imports are very different. You'll notice that normal packages import normally, such as the re function. To import classes from files outside of your current folder (in the folder above) you need to do
+Now lets take a look at the roas_parser. Aside from the stuff at the top which is similar to the \_\_init\_\_.py file, the imports are very different. You'll notice that normal packages import normally, such as the re function. To import classes from files outside of your current folder (in the folder above) you need to do
 
 ```python3
 from ..<above folder> import <stuff you want to import>
@@ -51,7 +51,7 @@ After that we have the class. Also notice the use of __slots__. This is not requ
 Note that the ROAs_Parser inherits from the Parser class. You should use this class. All subclasses of parser are automatically added to the command line arguments (as the lowercase name of your class). They must also have a _run function, which will act as the main function that runs your code. This function will also catch all errors and log them. So for example, do the following:
 
 1. Change the name of your class to be something else
-2. Import your class in the __init__.py your folder, and all folders above
+2. Import your class in the \_\_init\_\_.py your folder, and all folders above
 3. Run your class from the command line, as you would for the ROAs Parser](https://github.com/jfuruness/lib_bgp_data/wiki/ROAs-Parser)
 
 Now you can see that just be inheriting the Parser class, your class can be run from the command line.
