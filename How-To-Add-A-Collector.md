@@ -46,7 +46,7 @@ This imports the utils file from the utils folder, which is outside of our curre
 from .tables import ROAs_Table
 ```
 
-After that we have the class. Also notice the use of __slots__. This is not required, but turns the class almost like into a named tuple. Attributes that are not included in the __slots__ cannot be added. It decreases the reference time for a value significantly, I think by about a third. You probably won't need this, and it can cause lots of errors if you don't understand it, so probably just delete it.
+After that we have the class. Also notice the use of \_\_slots\_\_. This is not required, but turns the class almost like into a named tuple. Attributes that are not included in the \_\_slots\_\_ cannot be added. It decreases the reference time for a value significantly, I think by about a third. You probably won't need this, and it can cause lots of errors if you don't understand it, so probably just delete it.
 
 Note that the ROAs_Parser inherits from the Parser class. You should use this class. All subclasses of parser are automatically added to the command line arguments (as the lowercase name of your class). They must also have a _run function, which will act as the main function that runs your code. This function will also catch all errors and log them. So for example, do the following:
 
