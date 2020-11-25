@@ -1,5 +1,5 @@
 # lib\_bgp\_data
-*Disclaimer: We are shooting for a stable release in February, 2021. We know there are a lot of features to be added, and functionality to be fixed/tested. Please bear with us until then*
+*Disclaimer: We are shooting for a stable release in February, 2021. The docs are currently being rewritten. We know there are a lot of features to be added, and functionality to be fixed/tested. Please bear with us until then*
 
 This package has a lot of different functionalities for downloading, parsing, and analyzing different aspects of inter-domain routing security, Border Gateway Protocol (BGP), and Route Origin Validation (ROV).
 
