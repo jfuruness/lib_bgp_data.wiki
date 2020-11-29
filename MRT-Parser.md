@@ -79,10 +79,165 @@ This example must be run over the package, so cd into one directory above that p
 python3 -m lib_bgp_data --mrt_parser
 ```
 ## From a Script:
+Initializing the MRT Parser:
 
+**Please note that for all of these examples - your python env MUST still be activated.**
+
+
+The Defaults for the MRT Parser are the same as the [base parser's](base-parser-usage) it inherits:
+
+| Parameter    | Default                             | Description                                                                                                       |
+|--------------|-------------------------------------|-------------------------------------------------------------------------------------------------------------------|
+| name         | ```self.__class__.__name__```     | The purpose of this is to make sure when we clean up paths at the end it doesn't delete files from other parsers. |
+| path         | ```"/tmp/bgp_{}".format(name)```     | Not used                                                                                         |
+| csv_dir      | ```"/dev/shm/bgp_{}".format(name)``` | Path for CSV files, located in RAM                                                                                |
+| stream_level | ```logging.INFO```                        | Logging level for printing                                                                                        |
+| section | ```"bgp"  ```                      | database section to use                                                                                      |
+> Note that any one of the above attributes can be changed or all of them can be changed in any combination
+
+To initialize MRT_Parser with default values:
+```python
+from lib_bgp_data import MRT_Parser
+mrt_parser = MRT_Parser()
+```
+
+To initialize MRT_Parser with custom path, CSV directory, section, and logging level:
+```python
+from logging import DEBUG
+from lib_bgp_data import MRT_Parser
+mrt_parser = MRT_Parser(path="/my_custom_path",
+                        csv_dir="/my_custom_csv_dir",
+                        stream_level=DEBUG,
+                        section="mydbsection")
+```
+
+Running the MRT Parser:
+
+Note that only the first MRT file is collected between the start and end times
+
+| Parameter    | Default                             | Description                                                                                                       |
+|--------------|-------------------------------------|-------------------------------------------------------------------------------------------------------------------|
+| start         | ```utils.get_default_start()```     | This is an epoch timestamp specifying the start time for which to collect MRT Files|
+| end         | ```utils.get_default_end()```     |This is the end time for which to stop collecting MRT files                                                            |
+| api_param_mods      | ```{}``` | Optional parameters to pass to Caida API, should be used when trying to limit input. See [https://bgpstream.caida.org/docs/api/broker#Data-API](https://bgpstream.caida.org/docs/api/broker#Data-API) for all possible parameters, and further usage examples below.                                                                               |
+| download_threads | ```None```                        | Number of threads to download files. Later gets changed to cpu_count * 4 since this is mostly an I/O bound process                                                                                       |
+| parse_threads | ```None```                        | Number of threads to parse files. Later gets changed to cpu_count. This is because for each thread, a bgpscanner thread, sed thread, csv writing thread are all spawned. Probably should optimize this.                                                                                        |
+| IPV4 | ```True```                        | Keep IPV4 prefixes                                                                                        |
+| IPV6 | ```False```                        | Keep IPV6 prefixes. False by default since the extrapolator cannot handle them, and discards them anyways.                                                                                        |
+| bgpscanner | ```True```                        | Use bgpscanner for parsing. If false uses bgpdump, which is slower and is only used for unit testing                                            |
+| Sources | ```MRT_Sources.__members__.values()``` | A list of possible sources for MRT Files to be parsed from. Currently listed at the time of writing are MRT_Sources.RIPE, MRT_Sources.ROUTE_VIEWS, and MRT_Sources.ISOLARIO. See example usage below if you'd like to exclude some.
+
+> Note that any one of the above attributes can be changed or all of them can be changed in any combination
+
+API params that cannot be changed:
+
+```python
+{'human': True,  # This value cannot be changed
+'intervals': ["{},{}".format(start, end)],  # This value cannot be changed
+'types': ['ribs']
+}
+```
+
+To run the MRT Parser with defaults:
+```python
+from lib_bgp_data import MRT_Parser
+MRT_Parser().run()
+```
+To run the MRT Parser with specific time intervals:
+```python
+from lib_bgp_data import MRT_Parser
+MRT_Parser().run(start=1558974033, end=1558974033)
+```
+To run the MRT Parser with custom api parameters:
+
+See: [https://bgpstream.caida.org/docs/api/broker](https://bgpstream.caida.org/docs/api/broker) for full listof API Parameters. Note that these params are only added to a dictionary of:
+ {'human': True,  'intervals': ["{},{}".format(start, end)]}
+In this example we get all RIB files from a specific collector, route-views2. Note that we will still get all the MRT files from isolario, since we did not exclude them in the sources.
+```python
+from lib_bgp_data import MRT_Parser
+MRT_Parser().run(api_param_mods={"collectors[]": ["route-views2", "rrc03"]})
+```
+
+To run the MRT Parser with custom api parameters, and exclude Isolario collectors:
+
+See: [https://bgpstream.caida.org/docs/api/broker](https://bgpstream.caida.org/docs/api/broker) for full listof API Parameters. Note that these params are only added to a dictionary of:
+ {'human': True,  'intervals': ["{},{}".format(start, end)]}
+In this example we get all RIB files from a specific collector, route-views2. We also only include RIPE and ROUTE_VIEWS (Discluding ISOLARIO)
+
+```python
+from lib_bgp_data import MRT_Parser, MRT_Sources
+MRT_Parser().run(api_param_mods={"collectors[]": ["route-views2", "rrc03"]},
+                 sources=[MRT_Sources.RIPE, MRT_Sources.ROUTE_VIEWS])
+```
+
+To run the MRT Parser with specific time intervals and bgpdump (this will be much slower):
+```python
+from lib_bgp_data import MRT_Parser
+MRT_Parser().run(start=1558974033,
+                 end=1558974033,
+                 bgpscanner=False)
+```
+
+To run the MRT Parser with specific time intervals and IPV4 and IPV6 data:
+```python
+from lib_bgp_data import MRT_Parser
+MRT_Parser().run(start=1558974033,
+                 end=1558974033,
+                 IPV4=True,
+                 IPV6=True)
+```
+To run the MRT Parser with specific time intervals and different number of threads:
+```python
+from multiprocessing import cpu_count
+from lib_bgp_data import MRT_Parser
+MRT_Parser().run(start=1558974033,
+                 end=1558974033,
+                 download_threads=cpu_count(),
+                 parse_threads=cpu_count()//4)
+```
 
 # Design Choices
 * [Table of contents](#table-of-contents)
-
+* We only want the first BGP dump
+    * Multiple dumps have conflicting announcements
+    * Instead, for longer intervals use one BGP dump and updates (not yet implimented)
+* Due to I/O bound downloading:
+    * Multithreading is used over multiprocessing for less memory
+    * Four times CPUs is used for thread count
+* Downloading is done and completed before parsing
+    * This is done to ensure largest files get parsed first
+    * Results in fastest time
+* Downloading completes 100% before parsing because synchronization primitives make the program slower if downloading is done until threads are available for parsing
+* Largest files are parsed first because due to the difference in file size there is more parallelization achieved when parsing largest files first resulting in a faster overall time
+* CPUs - 1 is used for thread count since the process is CPU bound
+    * For our machine this is the fastest, feel free to experiment
+* Data is bulk inserted into postgres
+    * Bulk insertion using COPY is the fastest way to insert data into postgres and is neccessary due to massive data size
+* Parsed information is stored in CSV files
+    * Binary files require changes based on each postgres version
+    * Not as compatable as CSV files
+* Duplicates are not deleted to save time, since there are very few
+    * A duplicate has the same AS path and prefix
+* bgpscanner is the fastest BGP dump scanner so it is used
+* bgpdump used to be the only parser that didn't ignore malformed announcements, but now with a change bgpscanner does this as well
+    * This was a problem because some ASes do not ignore these errors
+* sed is used for regex parsing because it is fast and portable
+* AS Sets are not parsed because they are unreliable, and are only .5% of all announcements
 # Table Schema
 * [Table of contents](#table-of-contents)
+    * This table contains information on the MRT Announcements retrieved from the https://bgpstream.caida.org/broker/data and https://isolar.io/Isolario_MRT_data/
+    * Unlogged tables are used for speed
+    * prefix: The prefix of an AS *(CIDR)*
+    * as\_path: An array of all the AS numbers in the   AS Path (*bigint ARRAY)*
+    * origin: The origin AS *(bigint)*
+    * time: Epoch Time that the announcement was first seen *(bigint)*
+    * Create Table SQL:
+        ```
+        CREATE UNLOGGED TABLE IF NOT EXISTS
+            mrt_announcements (
+                prefix cidr,
+                as_path bigint ARRAY,
+                origin bigint,
+                time bigint
+            );
+        ```
