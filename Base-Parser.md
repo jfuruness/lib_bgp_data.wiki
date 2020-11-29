@@ -31,7 +31,7 @@ No need to worry about the argparse_call method. The short version is that this 
 # Usage
 * [Table of contents](#table-of-contents)
 
-This is how you would inherit this class for a collector:
+### Inherit this class for a collector:
 ```python
 from ...utils.base_classes import Parser
 class My_New_Parser(Parser):
@@ -40,7 +40,7 @@ class My_New_Parser(Parser):
         pass  # My function stuff here
 ```
 
-Initializing the parser in a script:
+### Initializing the parser in a script:
 These are the arguments you can change for any subclass when it gets initialized
 
 To initialize My_New_Parser with default values:
@@ -59,13 +59,13 @@ parser = My_New_Parser(path="/my_custom_path",
                            section="mydbsection")
 ```
 
-To run the My_New_Parser with defaults:
+### To run the My_New_Parser with defaults:
 ```python
 from lib_bgp_data import My_New_Parser
 My_New_Parser().run()
 ```
 
-From the command line:
+### From the command line:
 There are two ways you can run this parser. It will run with all the defaults. Later in the future it is possible more parameters will be added, but for now this is unnecessary. This will call the run method.
 
 Best way:
