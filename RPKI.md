@@ -198,9 +198,9 @@ with RPKI_Validator_Wrapper(table_input="table_name_of_prefix_origins") as _rpki
 
 * Create Table SQL:
     ```
-    CREATE UNLOGGED TABLE unique_prefix_origins AS
-                 SELECT DISTINCT origin, prefix, 100 as placeholder
-                 FROM input_table ORDER BY prefix ASC;
+    CREATE UNLOGGED TABLE unique_prefix_origins AS (
+         SELECT DISTINCT origin, prefix, 100 as placeholder
+         FROM input_table ORDER BY prefix ASC);
     ```
 #### ROV_Validity Table Schema
 * This table contains the validity of all prefix origin pairs according to ROV
@@ -212,7 +212,7 @@ with RPKI_Validator_Wrapper(table_input="table_name_of_prefix_origins") as _rpki
 * Create Table SQL:
     ```
     CREATE UNLOGGED TABLE IF NOT EXISTS rov_validity (
-                 origin bigint,
-                 prefix cidr,
-                 validity smallint);
+         origin bigint,
+         prefix cidr,
+         validity smallint);
     ```
