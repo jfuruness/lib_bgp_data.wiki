@@ -64,3 +64,5 @@ Inside the _run function we have a Database context manager. This will open a co
 Now let's look at tables.py. This file typically contains all the database interactions side of things. All the tables that get generated. Try to name your tables in a similar fashion. These tables inherit from a Generic_Table class. When this class is initialized it connects to the database, and calls the _create_tables function if it exists. The real dict cursor is used to make all return values into a list of dictionaries, to make it easier to use. Note that this is not the most effective memory wise, and other cursor factories should be used if memory consumption is a problem. Again, see the Database wiki for more information on how to use these classes.
 
 There you have it. Please let me know any questions you might have. Take a look at the [Utils](https://github.com/jfuruness/lib_bgp_data/wiki/Utils) section for things you may want to use in your submodule.
+
+Ah, and don't forget to document! See template for documentation of a collector here: https://github.com/jfuruness/lib_bgp_data/wiki/Template-Collector-Wiki-Page
