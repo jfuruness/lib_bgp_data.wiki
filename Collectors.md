@@ -15,4 +15,4 @@ Below are the collectors we have thus far, and a short description of each (with
 * [MRT](https://github.com/jfuruness/lib_bgp_data/wiki/MRT): Downloads RIPE, RouteViews, Isolario MRT Rib dumbs
 * [Relationships](https://github.com/jfuruness/lib_bgp_data/wiki/Relationships-Parser): Downloads internet topology from Caida
 * [ROAs](https://github.com/jfuruness/lib_bgp_data/wiki/ROAs-Parser): Downloads public ROAs
-* [RPKI](https://github.com/jfuruness/lib_bgp_data/wiki/RPKI): Contains RPKI Validator Parser, which inputs MRT announcements and gets out ROA data. Also has a wrapper for the RPKI Validator.
+* [RPKI Validator](https://github.com/jfuruness/lib_bgp_data/wiki/RPKI-Validator): Contains RPKI Validator Parser, which inputs MRT announcements and gets out ROA data. Also has a wrapper for the RPKI Validator.
