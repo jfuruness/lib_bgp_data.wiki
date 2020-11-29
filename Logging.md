@@ -10,7 +10,7 @@ The default logging.INFO and the default database section is bgp.
 
 You can run debug logs with --debug in the command line arguments
 
-logging in certain files/parser (i.e. MRT Parser) is disabled because logging adds heavy overhead to the point of deadlocking for highly parallelizable programs.
+logging in certain files/parser (i.e. [MRT Parser](https://github.com/jfuruness/lib_bgp_data/wiki/MRT-Parser)) is disabled because logging adds heavy overhead to the point of deadlocking for highly parallelizable programs.
 
 For an explanation on how logging works:
 logging has different levels. If you are below the set logging level,
