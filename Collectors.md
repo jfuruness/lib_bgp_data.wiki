@@ -13,5 +13,5 @@ Below are the collectors we have thus far, and a short description of each (with
 * [Historical ROAs](https://github.com/jfuruness/lib_bgp_data/wiki/Historical-ROAs-Parser): (needs docs and review) Parses historical ROA information
 * [Hurricane](https://github.com/jfuruness/lib_bgp_data/wiki/Hurricane-Parser): (needs docs and merged branch) Parses Hurricane data
 * [MRT](https://github.com/jfuruness/lib_bgp_data/wiki/MRT): Downloads RIPE, RouteViews, Isolario MRT Rib dumbs
-* [Relationships](https://github.com/jfuruness/lib_bgp_data/wiki/Relationships-Parser): (needs docs) Downloads internet topology from Caida
+* [Relationships](https://github.com/jfuruness/lib_bgp_data/wiki/Relationships-Parser): Downloads internet topology from Caida
 * [ROAs](https://github.com/jfuruness/lib_bgp_data/wiki/ROAs-Parser): Downloads public ROAs
