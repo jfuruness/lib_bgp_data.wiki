@@ -4,6 +4,8 @@
 * [Short Description](#short-description)
 * [Long Description](#long-description)
 * [Usage](#usage)
+    * [RPKI Validator Parser Usage](#parser-usage)
+    * [RPKI Validator Wrapper Usage](#wrapper-usage)
 * [Design Choices](#design-choices)
 * [Table Schema](#table-schema)
 
@@ -12,6 +14,7 @@ This submodule contains both a wrapper around the RPKI Validator and a Parser th
 
 # Long Description
 * [Table of contents](#table-of-contents)
+
 The purpose of this class is to obtain the validity data for all of the prefix origin pairs in our announcements data, and insert it into a database. This is done using the RPKI Validator. 
 
 To start with, the module is installed by default if it is not already. The installation defaults must be changed because we have reconfigured the RPKI Validator. Instead of pulling from an online file of all distinct prefix origin pairs, we instead use our own file with our own announcements data. To install correctly, we (in the RPKI_Validator_Wrapper's Installation Function Section):
@@ -43,14 +46,173 @@ The RPKI_Validator_Parser simply runs the RPKI_Validator_Wrapper and calls it's 
 3. This information is then formatted in the RPKI_Validator_Parser._format_asn and the information is copied to a CSV and then inserted into the ROV_Validity table.
 # Usage
 * [Table of contents](#table-of-contents)
+* [RPKI Validator Parser Usage](#parser-usage)
+* [RPKI Validator Wrapper Usage](#wrapper-usage)
+Note that if you want to access the validator on our machine ahlocal, here is how you would ssh tunnel into the gateway (this can be extremely useful for debugging):
+```bash
+ssh -L localhost:8080:localhost:8080 jmf@csi-lab-ssh.engr.uconn.edu
+ssh -L localhost:8080:localhost:8080 ahlocal
+```
+Then simply swap out your username with jmf, and you can view the RPKI Validator UI in your browser by typing localhost:8080
 
-## From the Command Line
+## Parser Usage
+* [Table of contents](#table-of-contents)
+* [Usage](#usage)
 
-## From a Script:
+### From the Command Line
+Best way:
+```bash
+lib_bgp_data --rpki_validator_parser
+```
+For debugging:
+```bash
+lib_bgp_data --rpki_validator_parser --debug
+```
+This example must be run over the package, so cd into one directory above that package
+```bash
+python3 -m lib_bgp_data --rpki_validator_parser
+```
+### From a Script:
+Also NOTE: Other parsers are multi section safe. Meaning they can use different databases and such. This validator does NOT have that. It can only have one running at any given time. This is because during the installation, port numbers and file paths are hardcoded in. So we cannot have two running at once.
 
+The Defaults for the RPKI Validator Parser are the same as the [base parser's](base-parser-usage) it inherits:
+
+| Parameter    | Default                             | Description                                                                                                       |
+|--------------|-------------------------------------|-------------------------------------------------------------------------------------------------------------------|
+| name         | ```self.__class__.__name__```     | The purpose of this is to make sure when we clean up paths at the end it doesn't delete files from other parsers. |
+| path         | ```"/tmp/bgp_{}".format(name)```     | Not used                                                                                         |
+| csv_dir      | ```"/dev/shm/bgp_{}".format(name)``` | Path for CSV files, located in RAM                                                                                |
+| stream_level | ```logging.INFO```                        | Logging level for printing                                                                                        |
+
+> Note that any one of the above attributes can be changed or all of them can be changed in any combination
+
+To initialize RPKI_Validator_Parser with default values:
+```python
+from lib_bgp_data import RPKI_Validator_Parser
+rpki_validator_parser = RPKI_Validator_Parser()
+```
+
+To initialize RPKI_Validator_Parser with custom path, CSV directory, and logging level:
+```python
+from logging import DEBUG
+from lib_bgp_data import RPKI_Validator_Parser
+rpki_validator_parser = RPKI_Validator_Parser(path="/my_custom_path",
+                                              csv_dir="/my_custom_csv_dir",
+                                              stream_level=DEBUG)
+```
+To run the RPKI_Validator_Parser with defaults (there are no optional parameters):
+```python
+from lib_bgp_data import RPKI_Validator_Parser
+RPKI_Validator_Parser().run()
+```
+
+Now on top of the RPKI Validator Parser, there is also the RPKI_Validator_Wrapper. This contains functionality to basically install and run the RPKI_Validator in a nice controlled way, and provides an easy access point to be able to make API queries to it.
+## Wrapper Usage
+* [Table of contents](#table-of-contents)
+* [Usage](#usage)
+
+### From a Script:
+The wrapper can be used on it's own to provide an easy pythonic way to run the RPKI Validator over your own file of announcements. Read the [Long Description](#long-description) to see how the RPKI Validator Wrapper works.
+
+To create the RPKI File and run the RPKI Validator Wrapper, you need to use the class as a context manager. This will manage installation (if not already), opening, and closing connections all behind the scene. You must also wait for the trust anchors to be uploaded before you can perform most API queries, which is why it is the default example:
+
+```python
+from lib_bgp_data import RPKI_Validator_Wrapper
+# This will create the file for upload, and upload it to the validator
+# Ifyou do not specify table input, it defaults to mrt_rpki
+with RPKI_Validator_Wrapper(table_input="table_name_of_prefix_origins") as _rpki_validator:
+    # Always run this before anything else. This loads the trust anchors with the ROA info
+    _rpki_validator.load_trust_anchors()
+# Stuff outside the validator goes here. The validator will now be closed.
+```
+
+If you want to get the validity data:
+```python
+from lib_bgp_data import RPKI_Validator_Wrapper
+# This will create the file for upload, and upload it to the validator
+# Ifyou do not specify table input, it defaults to mrt_rpki
+with RPKI_Validator_Wrapper(table_input="table_name_of_prefix_origins") as _rpki_validator:
+    # Always run this before anything else. This loads the trust anchors with the ROA info
+    _rpki_validator.load_trust_anchors()
+    _rpki_validator.get_validity_data()
+# Stuff outside the validator goes here. The validator will now be closed.
+```
+
+If you want to make any query to the API, see below.
+Also note: for a list of queriable endpoints: https://rpki-validator.ripe.net/swagger-ui.html#/Input32validation
+```python
+from lib_bgp_data import RPKI_Validator_Wrapper
+# This will create the file for upload, and upload it to the validator
+# Ifyou do not specify table input, it defaults to mrt_rpki
+with RPKI_Validator_Wrapper(table_input="table_name_of_prefix_origins") as _rpki_validator:
+    # Always run this before anything else. This loads the trust anchors with the ROA info
+    _rpki_validator.load_trust_anchors()
+    # NOTE: This function does not take the full URL, only the API endpoint
+    # The beginning of the URL is prepended behind the scenes and is: http://[::1]:8080/api/
+    # Also, this is just an example query. They have more available, check out their website
+    # I won't link their website here since their links often move/break
+    _rpki_validator.make_query("bgp/?pageSize=10000000")
+# Stuff outside the validator goes here. The validator will now be closed.
+```
+
+NOTE that the make_query function will by default return the data of the JSON is recieves. If you want the full JSON, pass the keyword data=False:
+```python
+from lib_bgp_data import RPKI_Validator_Wrapper
+# This will create the file for upload, and upload it to the validator
+# Ifyou do not specify table input, it defaults to mrt_rpki
+with RPKI_Validator_Wrapper(table_input="table_name_of_prefix_origins") as _rpki_validator:
+    # Always run this before anything else. This loads the trust anchors with the ROA info
+    _rpki_validator.load_trust_anchors()
+    # NOTE: This function does not take the full URL, only the API endpoint
+    # The beginning of the URL is prepended behind the scenes and is: http://[::1]:8080/api/
+    # Also, this is just an example query. They have more available, check out their website
+    # I won't link their website here since their links often move/break
+    _rpki_validator.make_query("bgp/?pageSize=10000000", data=False)
+# Stuff outside the validator goes here. The validator will now be closed.
+```
 
 # Design Choices
 * [Table of contents](#table-of-contents)
+* Indexes are not created because they are not ever used
+* We serve our own file for the RPKI Validator to be able to use old prefix origin pairs
+* Everything is kept as a contextmanager so that everything closes properly
+* The massive pile of class attributes is saved so that the install and everywhere relies on a single string
+* The RPKI file, wrapper, and parser are kept separate to make it easier to modify and use them in other applications
+* This parser is not multi section safe. The reason being that install needs hardcoded paths and since we are not installing a new validator every time, there can only ever be one validator being run at any given time.
+* Data is bulk inserted into postgres
+    * Bulk insertion using COPY is the fastest way to insert data into postgres and is neccessary due to massive data size
+* Parsed information is stored in CSV files
+    * Binary files require changes based on each postgres version
+    * Not as compatable as CSV files
+* Instructions on multi sectional capabilities are not included only one should be run at a time. However, if you are just running one on a different database, you can use a different section.
 
 # Table Schema
 * [Table of contents](#table-of-contents)
+
+#### Unique_Prefix_Origins Table Schema
+* This table contains information on the Unique Prefix Origins from the MRT Announcements
+*  Unlogged tables are used for speed
+* origin: The ASN of an AS *(bigint)*
+* prefix: The prefix of an AS *(CIDR)*
+* placeholder: 100 used for RPKI Validator seen by peers (doesn't count rows with less than 5) (*bigint)*
+
+* Create Table SQL:
+    ```
+    CREATE UNLOGGED TABLE unique_prefix_origins AS
+                 SELECT DISTINCT origin, prefix, 100 as placeholder
+                 FROM input_table ORDER BY prefix ASC;
+    ```
+#### ROV_Validity Table Schema
+* This table contains the validity of all prefix origin pairs according to ROV
+*  Unlogged tables are used for speed
+* origin: The ASN of an AS *(bigint)*
+* prefix: The prefix of an AS *(CIDR)*
+* validity: 0 for valid, 1 unknown, 2 invalid_length, 3 invalid_origin (*smallint)*
+
+* Create Table SQL:
+    ```
+    CREATE UNLOGGED TABLE IF NOT EXISTS rov_validity (
+                 origin bigint,
+                 prefix cidr,
+                 validity smallint);
+    ```
