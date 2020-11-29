@@ -81,12 +81,12 @@ ROAs_Parser().parse_roas()
 * An index on the prefix is created on the roas for fast SQL joins     
 # Table Schema
 * [Table of contents](#table-of-contents)
-    * This table contains information on the ROAs retrieved from the https://rpki-validator.ripe.net/api/export.json
-    * Unlogged tables are used for speed
-    * asn: The ASN of an AS *(bigint)*
-    * prefix: The prefix of an AS *(CIDR)*
-    * max_length: Max length specified by roa (*bigint)*
-    * Create Table SQL:
+* This table contains information on the ROAs retrieved from the https://rpki-validator.ripe.net/api/export.json
+* Unlogged tables are used for speed
+* asn: The ASN of an AS *(bigint)*
+* prefix: The prefix of an AS *(CIDR)*
+* max_length: Max length specified by roa (*bigint)*
+* Create Table SQL:
     ```
     CREATE UNLOGGED TABLE IF NOT EXISTS
         roas (
