@@ -1,5 +1,7 @@
 [lib\_bgp\_data](https://github.com/jfuruness/lib_bgp_data/wiki)
 
+* Disclaimer *: NOTE - this doc will get edited before stable release in 2021. Until then, if you need help and aren't a part of our team please feel free to email jfuruness@gmail.com.
+
 1. Ensure you meet the following [System Requirements](https://github.com/jfuruness/lib_bgp_data/wiki/System-Requirements)
 
 2. You must get the following dependencies:
