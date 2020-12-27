@@ -12,6 +12,7 @@ The purpose of this submodule is to parse AS Rank data received from https://asr
 
 # Long Description
 * [Table of contents](#table-of-contents)
+
 The purpose of this submodule is to parse AS Rank data received from https://asrank.caida.org/ and insert it into the database. This is done through a series of steps.
 
 1. Clear AS Rank Table:
