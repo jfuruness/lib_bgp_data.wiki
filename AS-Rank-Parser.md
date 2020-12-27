@@ -85,7 +85,7 @@ from logging import DEBUG
 from lib_bgp_data import AS_Rank_Website_Parser
 parser = AS_Rank_Website_Parser(path="/my_custom_path",
                                 csv_dir="/my_custom_csv_dir",
-                                stream_level=DEBUG.
+                                stream_level=DEBUG,
                                 section="mydatabasesection")
 ```
 Running the AS_Rank_Website_Parser:
