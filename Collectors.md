@@ -4,8 +4,8 @@ Collectors perform ETL. They download data from websites, clean it, and insert i
 
 Below are the collectors we have thus far, and a short description of each (with hyperlink)
 
+* [ASN Metadata](https://github.com/jfuruness/lib_bgp_data/wiki/ASN-Metadata-Parser): Parses country, continent, holding organization of an ASN
 * [AS Rank](https://github.com/jfuruness/lib_bgp_data/wiki/AS-Rank-Parser): (needs docs) Parses AS Rank data
-* [ASN Metadata](https://github.com/jfuruness/lib_bgp_data/wiki/ASN-Metadata-Parser): (needs docs) Parses country, continent, holding organization of an ASN
 * [Base](https://github.com/jfuruness/lib_bgp_data/wiki/Base-Parser): Base class for all parsers/collectors
 * [BGPStream Website](https://github.com/jfuruness/lib_bgp_data/wiki/BGPStream-Website-Parser): Downloads BGPMon public hijackings, Leaks, and Outages
 * [Blacklists](https://github.com/jfuruness/lib_bgp_data/wiki/Blacklists-Parser): (needs docs and merged branch) Downloads ASN and prefix blacklists from multiple sources
