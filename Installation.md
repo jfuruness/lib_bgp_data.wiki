@@ -14,11 +14,11 @@ sudo apt-get install libpq-dev
 
 4. Download and install python3.8 and up
 
-5. If you are on a machine that has SELinux, you are going to need to run this in a [python environment](https://github.com/jfuruness/lib_bgp_data/wiki/Python-Environments).
+5. If you are on a machine that has SELinux, you are going to need to run this in a [python environment](https://github.com/jfuruness/lib_bgp_data/wiki/Python-Environments). NOTE: We are currently working on fixing permissions, but until we do that we need to be a super user for everything.
 
 6. To install
 
-   * for development:
+   * for development (until stable release in feb 2021, do this):
 ```bash
 git clone https://github.com/jfuruness/lib_bgp_data.git
 cd lib_bgp_data
@@ -31,4 +31,4 @@ pip3 install wheel --upgrade
 pip3 install lib_bgp_data --upgrade
 ```
 
-7. Optional [testing](https://github.com/jfuruness/lib_bgp_data/wiki/Testing) that will take a while
+7. Optional [testing](https://github.com/jfuruness/lib_bgp_data/wiki/Testing) that will take a while. NOTE: until stable release in Feb 2021, this won't work.
