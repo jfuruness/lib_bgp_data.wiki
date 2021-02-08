@@ -23,7 +23,7 @@ sudo apt-get install libpq-dev
 git clone https://github.com/jfuruness/lib_bgp_data.git
 cd lib_bgp_data
 pip3 install wheel --upgrade
-python3 setup.py develop
+pip3 install -e .
 ```
    * For permanent install
 ```bash
