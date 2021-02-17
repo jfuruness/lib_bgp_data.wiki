@@ -1,3 +1,10 @@
+# DO NOT USE!!! This appears to be very different from the roas we get when we use the actual RPKI validator. I don't know if this is due to differences in tals, etc. But DO NOT TRUST THIS SOURCE!
+
+
+
+
+
+
 # Table of Contents
 * [lib\_bgp\_data](https://github.com/jfuruness/lib_bgp_data/wiki)
 * [Collectors](https://github.com/jfuruness/lib_bgp_data/wiki/Collectors)
