@@ -1,4 +1,5 @@
 # DO NOT USE!!! This appears to be very different from the roas we get when we use the actual RPKI validator. I don't know if this is due to differences in tals, etc. But DO NOT TRUST THIS SOURCE!
+## This is left only as an example of how to build a parser, since it is incredibly simple
 
 
 
