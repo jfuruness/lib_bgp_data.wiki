@@ -82,11 +82,10 @@ Relationships_Parser().run(url="my_specific_url")
 ```
 
 # Design Choices
-* [Table of contents](#table-of-contents)
-* CSV insertion is done because the relationships file is a CSV
-* Dates are stored and checked to prevent redoing old work
-* An enum was used to make the code cleaner in relationship_file
-    * Classes are more messy in this case
+* CSV insertion is done because ROA data is hosted as csv files.
+* Parsing HTML instead of FTP server interactions, using sed and cut, and multiprocessing all help to reduce the running time.
+* CSVs are edited to remove unwanted information, make it friendly for Postgres data types, and adding the date is useful.
+
 # Table Schema
 * [Table of contents](#table-of-contents)
 * These tables contains information on the relationship data retrieved from http://data.caida.org/datasets/as-relationships/serial-2/
@@ -95,15 +94,21 @@ Relationships_Parser().run(url="my_specific_url")
 * [Relationships Table Schema](#table-schema)
 
 * Contains data for customer provider pairs
-* provider_as: Provider ASN *(bigint)*
-* customer_as: Customer ASN (*bigint)*
+* asn: Autonomous System Number *(bigint)*
+* prefix: routing prefix *(cidr)*
+* maxlen: max length *(smallint)*
+* notbefore: Beginning of the authorization *(timestamp)*
+* notafter: End of the authorization *(timestamp)*
+* date_added: date of authorization *(date)*
 * Create Table SQL:
     ```
-    CREATE UNLOGGED TABLE IF NOT EXISTS
-        provider_customers (
-            provider_as bigint,
-            customer_as bigint
-        );
+    CREATE UNLOGGED TABLE IF NOT EXISTS {self.name} (
+                  asn bigint,
+                  prefix cidr,
+                  maxlen smallint,
+                  notbefore timestamp,
+                  notafter timestamp,
+                  date_added date);
     ```
 #### peers Table Schema:
 * [Relationships Table Schema](#table-schema)
