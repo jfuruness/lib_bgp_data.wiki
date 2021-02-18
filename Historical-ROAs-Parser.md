@@ -46,7 +46,7 @@ The Defaults for the Relationships Parser are:
 
 | Parameter    | Default                             | Description                                                                                                       |
 |--------------|-------------------------------------|-------------------------------------------------------------------------------------------------------------------|
-| date         | ```None```     | Pass a datetime object to only download for the given date. Otherwise, default to downloading all data. |
+| name         | ```self.__class__.__name__```     | The purpose of this is to make sure when we clean up paths at the end it doesn't delete files from other parsers. |
 | path         | ```"/tmp/bgp_{}".format(name)```     | Not used                                                                                         |
 | csv_dir      | ```"/dev/shm/bgp_{}".format(name)``` | Path for CSV files, located in RAM                                                                                |
 | stream_level | ```logging.INFO```                        | Logging level for printing                                                                                        |
@@ -79,8 +79,7 @@ To run the Historical_ROAs_Parser for a specific date:
 ```python
 from datetime import date
 from lib_bgp_data import Historical_ROAs_Parser
-d = date(2016, 8, 1)
-Historical_ROAs_Parser().run(date=d)
+Historical_ROAs_Parser().run(date(2019, 8, 1))
 ```
 
 # Design Choices
