@@ -54,31 +54,33 @@ The Defaults for the Relationships Parser are:
 > Note that any one of the above attributes can be changed or all of them can be changed in any combination
 
 
-To initialize Relationships_Parser with default values:
+To initialize Historical_ROAs_Parser with default values:
 ```python
-from lib_bgp_data import Relationships_Parser
-relationships_parser = Relationships_Parser()
+from lib_bgp_data import Historical_ROAs_Parser
+hist_roas_parser = Historical_ROAs_Parser()
 ```                 
-To initialize Relationships_Parser with custom path, CSV directory, and logging level and database section:
+To initialize Historical_ROAs_Parser with custom path, CSV directory, and logging level and database section:
 ```python
 from logging import DEBUG
-from lib_bgp_data import Relationships_Parser
-relationships_parser = Relationships_Parser(path="/my_custom_path",
-                                            csv_dir="/my_custom_csv_dir",
-                                            stream_level=DEBUG.
-                                            section="mydatabasesection")
+from lib_bgp_data import Historical_ROAs_Parser
+hist_roas_parser = Historical_ROAs_Parser(path="/my_custom_path",
+                                          csv_dir="/my_custom_csv_dir",
+                                          stream_level=DEBUG.
+                                          section="mydatabasesection")
 ```
-Running the Relationships_Parser:
+Running the Historical_ROAs_Parser:
 
-To run the Relationships Parser with defaults:
+To run the Historical_ROAs_Parser with defaults:
 ```python
-from lib_bgp_data import Relationships_Parser
-Relationships_Parser().run()
+from lib_bgp_data import Historical_ROAs_Parser
+Historical_ROAs_Parser().run()
 ```
-To run the Relationships Parser for with a specific URL:
+To run the Historical_ROAs_Parser for a specific date:
 ```python
-from lib_bgp_data import Relationships_Parser
-Relationships_Parser().run(url="my_specific_url")
+from datetime import date
+from lib_bgp_data import Historical_ROAs_Parser
+d = date(2016, 8, 1)
+Historical_ROAs_Parser().run(date=d)
 ```
 
 # Design Choices
