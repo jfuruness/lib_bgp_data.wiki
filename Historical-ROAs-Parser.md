@@ -26,20 +26,19 @@ The purpose of this class is to download route origin authorization data and ins
     * Add the csv's date
     * Make it tab-delimited
 # Usage
-* [Table of contents](#table-of-contents)
 
 ## From the Command Line
 Best way:
 ```bash
-lib_bgp_data --relationships_parser
+lib_bgp_data --historical_roas_parser
 ```
 For debugging:
 ```bash
-lib_bgp_data --relationships_parser --debug
+lib_bgp_data --historical_roas_parser --debug
 ```
 This example must be run over the package, so cd into one directory above that package
 ```bash
-python3 -m lib_bgp_data --relationships_parser
+python3 -m lib_bgp_data --historical_roas_parser
 ```
 ## From a Script:
 Initializing the Relationships Parser:
@@ -47,7 +46,7 @@ The Defaults for the Relationships Parser are:
 
 | Parameter    | Default                             | Description                                                                                                       |
 |--------------|-------------------------------------|-------------------------------------------------------------------------------------------------------------------|
-| name         | ```self.__class__.__name__```     | The purpose of this is to make sure when we clean up paths at the end it doesn't delete files from other parsers. |
+| date         | ```None```     | Pass a datetime object to only download for the given date. Otherwise, default to downloading all data. |
 | path         | ```"/tmp/bgp_{}".format(name)```     | Not used                                                                                         |
 | csv_dir      | ```"/dev/shm/bgp_{}".format(name)``` | Path for CSV files, located in RAM                                                                                |
 | stream_level | ```logging.INFO```                        | Logging level for printing                                                                                        |
