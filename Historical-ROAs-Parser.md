@@ -89,9 +89,9 @@ Historical_ROAs_Parser().run(date(2019, 8, 1))
 
 # Table Schema
 * [Table of contents](#table-of-contents)
-* These tables contains information on the relationship data retrieved from http://data.caida.org/datasets/as-relationships/serial-2/
+* These tables contains information on the route origin authorization data retrieved from https://ftp.ripe.net/rpki/
 * Unlogged tables are used for speed
-#### provider_customers Table Schema:
+#### historical_roas Table Schema:
 * [Relationships Table Schema](#table-schema)
 
 * Contains data for customer provider pairs
