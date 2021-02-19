@@ -67,7 +67,7 @@ from logging import DEBUG
 from lib_bgp_data import Historical_ROAs_Parser
 hist_roas_parser = Historical_ROAs_Parser(path="/my_custom_path",
                                           csv_dir="/my_custom_csv_dir",
-                                          stream_level=DEBUG.
+                                          stream_level=DEBUG,
                                           section="mydatabasesection")
 ```
 Running the Historical_ROAs_Parser:
