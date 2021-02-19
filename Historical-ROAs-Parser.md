@@ -8,26 +8,25 @@
 * [Table Schema](#table-schema)
 
 # Short Description
-The purpose of this module is to download route origin authorization data from https://ftp.ripe.net/rpki/ and insert it into the database. Either all of the data can be selected, or just the data for one particular date can be selected.
+The purpose of this module is to download route origin authorization data from https://ftp.ripe.net/rpki/ and insert it into the database. Either all of the data can be downloaded, or just the data for one particular date can be downloaded.
 # Long Description
 [Table of contents](#table-of-contents)
 
 The purpose of this class is to download route origin authorization data and insert the data into a database. This is done through a series of steps.
 
-1. Get the paths to all the selected csvs on the FTP server.
-    * If all is selected, a depth-first search is performed to find all paths with the csv file extension.
-    * If a date is selected, a depth-first search is not needed. Instead, the paths are constructed using each internet registry's directory name, followed by the date and ```roas.csv```. Then just check that a path for that date exists.
-    * We parse the HTML instead of using Python's built-in FTP server library because it's faster.
-    * lxml parser is faster than html.parser
-2. The file path is assessed to see if it's already in the database.
+1. Get the paths to all of the selected CSVs on the FTP server.
+    * If all of the data is desired, a depth-first search is performed to find all paths that lead to a CSV file. All CSVs that exist under the rpki directory are named ```roas.csv```, which contain the ROA data.
+    * If a date is selected, a depth-first search is not needed. Instead, 11 possible paths are constructed and checked for existence. There is a subdirectory for each internet registry. Then, each date-part (year-month-day) is a subdirectory, and finally ```roas.csv``` is added to complete the path. E.g. https://ftp.ripe.net/rpki/afrinic.tal/2019/08/01/roas.csv
+    * We parse the HTML instead of using Python's built-in FTP server library because it's faster. lxml parser is also faster than html.parser.
+2. File paths are checked against the running list of files already processed to avoid re-doing work. The parsed paths are recorded in the ```historical_roas_parsed``` table in the database.
 3. The paths are created locally for downloading.
-4. Multiprocess the download, reformatting, and insertion.
-5. The following are done to reformat the csvs:
+4. Multiprocess the downloading, reformatting, and database insertion.
+5. The following edits are done to reformat the CSVs:
     * Delete the first row which are the column names.
-    * Delete the first column which was the URI.
-    * Delete the prefix "AS" for every ASN.
-    * Add the csv's date
-    * Make it tab-delimited
+    * Delete the first column which was the URI (unnecessary data).
+    * Delete the prefix "AS" for every ASN (for compliance with Postgres bigint data type).
+    * Add the csv's date (useful).
+    * Make it tab-delimited (our utils.csv_to_db function uses tab-delimited CSVs).
 # Usage
 [Table of contents](#table-of-contents)
 ## From the Command Line
@@ -44,8 +43,8 @@ This example must be run over the package, so cd into one directory above that p
 python3 -m lib_bgp_data --historical_roas_parser
 ```
 ## From a Script:
-Initializing the Relationships Parser:
-The Defaults for the Relationships Parser are:
+Initializing the Historical ROAs Parser:
+The Defaults for the Historical ROAs are:
 
 | Parameter    | Default                             | Description                                                                                                       |
 |--------------|-------------------------------------|-------------------------------------------------------------------------------------------------------------------|
@@ -87,7 +86,7 @@ Historical_ROAs_Parser().run(date(2019, 8, 1))
 
 # Design Choices
 [Table of contents](#table-of-contents)
-* CSV insertion is done because ROA data is hosted as csv files.
+* CSV insertion is done because ROA data is hosted as csv files and it's fast for Postgres insertion.
 * Parsing HTML instead of FTP server interactions, using sed and cut, and multiprocessing all help to reduce the running time.
 * CSVs are edited to remove unwanted information, make it friendly for Postgres data types, and adding the date is useful.
 
@@ -97,13 +96,13 @@ Historical_ROAs_Parser().run(date(2019, 8, 1))
 * Unlogged tables are used for speed
 #### historical_roas Table Schema:
 
-* Contains data for customer provider pairs
+* Contains data for route origin authorizations
 * asn: Autonomous System Number *(bigint)*
-* prefix: routing prefix *(cidr)*
-* maxlen: max length *(smallint)*
-* notbefore: Beginning of the authorization *(timestamp)*
-* notafter: End of the authorization *(timestamp)*
-* date_added: date of authorization *(date)*
+* prefix: IP address prefix *(cidr)*
+* maxlen: maximum prefix length allowed *(smallint)* (https://labs.ripe.net/Members/AlexBand/using-the-maximum-length-option-in-roas)
+* notbefore: Beginning of the authorization period *(timestamp)*
+* notafter: End of the authorization period *(timestamp)*
+* date_added: Date ROA was added *(date)*
 * Create Table SQL:
     ```
     CREATE UNLOGGED TABLE IF NOT EXISTS {self.name} (
