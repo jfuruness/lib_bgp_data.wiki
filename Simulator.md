@@ -20,11 +20,23 @@ For each percent adoption of the routing policy, the following occurs:
 2. A random victim is chosen
 3. A random attacker is chosen
 4. Now the internet topology remains stable for all policies we want to check. For each policy in policies:
+
+
     a. victim sends announcement throughout the internet, assuming gao rexford, using our [extrapolator tool](https://github.com/c-morris/BGPExtrapolator)
+
+
     b. attacker performs the attack. The process for doing so is defined by the user.
+
+
     c. ASes are split into three groups: Edge ASes, etc. ASes, and top 100 ASes (by AS Rank). Each of these groups is split again into two groups: Adopting ASes, non adopting Ases.
+
+
     d. Forwarding tables are output
+
+
     e. Forwarding tables are analyzed to produce data plane and control plane data summaries (as well as a few other types of data summaries) and stores it in Postgres
+
+
 5. Repeat Steps 1-4 based on number of trials
 6. Summarize results into a postgres table
 
@@ -65,6 +77,9 @@ Now I think it makes sense to walk you through various portions of this code.
 Now to over exactly how we get that data. Go ahead and jump on over to [here](https://github.com/jfuruness/lib_bgp_data/blob/master/lib_bgp_data/simulations/simulator/data_point_info/data_point.py)
 
 1. We generate all the possible attack/defend scenarios that we want to run at this percent adoption. Each of these scenarios is called a Test and information is saved within the [Test class](https://github.com/jfuruness/lib_bgp_data/blob/master/lib_bgp_data/simulations/simulator/data_point_info/test.py). To do this we:
+
+
+
     a. Iterate over all possible test attributes:
     ```python
         for number_of_attackers in number_of_attackers_list:
@@ -90,7 +105,13 @@ Now to over exactly how we get that data. Go ahead and jump on over to [here](ht
                                     for pol in policies:
                                         yield Test(atk,...
     ```
+
+
+
     b. We first set up the test. This involves randomly selecting the attacker, victim, and adopting ASes. The attacker and victims information is saved into a table called mrt_w_metadata. The adopting ases information is saved in the edge_ases, etc_ases, and top_100_ases tables. After choosing the attacker/victim, we have our own built in RPKI logic to determine the attributes necessary for the mrt_w_metadata tables located in [roa.py](https://github.com/jfuruness/lib_bgp_data/blob/master/lib_bgp_data/simulations/simulator/attacks/roa.py) and [rpki.py](https://github.com/jfuruness/lib_bgp_data/blob/master/lib_bgp_data/simulations/simulator/attacks/roa.py). We have to implement our own logic for this because external tools are too slow for the amount of trials we want to run.
+
+
+
     c. After setting up the attacker, victim, and adopting ASes, we now iterate over a for loop of the policies and yield Test classes. The reason we only iterate over the policies after setting up the test is so that we can run different policies on the exact same input so that we can truly compare between them. Note that each test instance has the attack info (victim, attacker, announcements), number of attackers, policy to defend with, the percent adoption, and extra bash arguments (for development of extrapolator). p_iter is legacy code but haven't had enough unit tests or the time to remove it.
 
 2. For each test, we check if it is deterministic and if we have selected a seeded trial. If we have, then we skip straight to that trial and run nothing else. 
