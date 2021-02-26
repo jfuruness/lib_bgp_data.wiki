@@ -186,7 +186,7 @@ simulator = Simulator(path="/my_custom_path",
 
 Running the Simulator for ROV++ Sims:
 
-```
+```python
 from lib_bgp_data import Simulator
 # Attack classes
 from lib_bgp_data import Subprefix_Hijack, Prefix_Hijack
@@ -206,6 +206,72 @@ sim.run(percents=[0,5,10,20,40,60,80,100],
         top_100_hijacks=False,
         # Only needs to be true the first time this is run
         redownload_base_data=True)
+```
+
+Below is an example of a script used to run EZ BGP security:
+
+```python
+from lib_bgp_data import Simulator as Sim
+from lib_bgp_data import Simulation_Grapher as Grapher
+from lib_bgp_data import Naive_Origin_Hijack
+from lib_bgp_data import Intermediate_AS_Hijack_1
+from lib_bgp_data import Intermediate_AS_Hijack_2
+from lib_bgp_data import Intermediate_AS_Hijack_3
+from lib_bgp_data import Intermediate_AS_Hijack_4
+from lib_bgp_data import Intermediate_AS_Hijack_5
+from lib_bgp_data import Non_Default_Policies
+from lib_bgp_data import EZ_BGP_Extrapolator_Wrapper
+from lib_bgp_data.simulations.simulation_grapher.enums import Policy_Combos
+attacks_to_run = [
+    Naive_Origin_Hijack,
+    Intermediate_AS_Hijack_1,
+#    Intermediate_AS_Hijack_2,
+#    Intermediate_AS_Hijack_3,
+#    Intermediate_AS_Hijack_4,
+#    Intermediate_AS_Hijack_5
+]
+policies_to_run = [
+    Non_Default_Policies.BGP,
+    Non_Default_Policies.EZ_BGP_SEC_DIRECTORY_ONLY,
+    Non_Default_Policies.EZ_BGP_SEC_COMMUNITY_DETECTION_LOCAL,
+#    Non_Default_Policies.EZ_BGP_SEC_COMMUNITY_DETECTION_GLOBAL,
+#    Non_Default_Policies.EZ_BGP_SEC_COMMUNITY_DETECTION_GLOBAL_LOCAL,
+    Non_Default_Policies.BGPSEC,
+    Non_Default_Policies.BGPSEC_TRANSITIVE
+]
+# Percent adoption
+x_axis = "round_num"  # round_num, percent, or any other test info column
+#x_axis = "percent"  # round_num, percent, or any other test info column
+rounds = 5
+if True:
+    Sim().run(percents=[1, 50, 100],
+              num_trials=10,
+              # deterministic is slower but makes it determistic
+              deterministic=False,
+              # Seeded trial jumps to that specific trial displayed by progress bar
+              seeded_trial=None,
+    ### Anything below this line shouldn't need changing ###
+              exr_cls=EZ_BGP_Extrapolator_Wrapper,
+              #exr_cls=EZ_BGP_Sec_Ezr,
+              attack_types=attacks_to_run,
+              adopt_policies=policies_to_run,
+              rounds=rounds,
+              # local thresh
+              extra_bash_args_1=[2, 3],
+              # global thresh
+              extra_bash_args_2=[None],
+              # These are the subtables that can perform a hijacking
+              edge_hijack=False,
+              etc_hijack=True,
+              top_100_hijack=False,
+              # Redownloads relationships, as rank, exr
+              redownload_base_data=False)
+if True:
+    Grapher().run(# Set this as a list if you want to limit pts graphed
+                  # ex: to only graph percents 1 through 10: x_axis_pts=list(range(10))
+                  policy_combos=[Policy_Combos.ALL],
+                  x_axis_pts=list(range(1, rounds + 1)),  # Points to be plotted on the x axis as a list of ints
+                  x_axis_column=x_axis)
 ```
 
 # Design Choices
