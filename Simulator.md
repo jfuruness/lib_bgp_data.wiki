@@ -90,178 +90,108 @@ Now to over exactly how we get that data. Go ahead and jump on over to [here](ht
                                     for pol in policies:
                                         yield Test(atk,...
     ```
-    b. We first set up the test. This involves randomly selecting the attacker, victim, and adopting ASes. The attacker and victims information is saved into a table called mrt_w_metadata. The adopting ases information is saved in the edge_ases, etc_ases, and top_100_ases tables.
-    c. 
+    b. We first set up the test. This involves randomly selecting the attacker, victim, and adopting ASes. The attacker and victims information is saved into a table called mrt_w_metadata. The adopting ases information is saved in the edge_ases, etc_ases, and top_100_ases tables. After choosing the attacker/victim, we have our own built in RPKI logic to determine the attributes necessary for the mrt_w_metadata tables located in [roa.py](https://github.com/jfuruness/lib_bgp_data/blob/master/lib_bgp_data/simulations/simulator/attacks/roa.py) and [rpki.py](https://github.com/jfuruness/lib_bgp_data/blob/master/lib_bgp_data/simulations/simulator/attacks/roa.py). We have to implement our own logic for this because external tools are too slow for the amount of trials we want to run.
+    c. After setting up the attacker, victim, and adopting ASes, we now iterate over a for loop of the policies and yield Test classes. The reason we only iterate over the policies after setting up the test is so that we can run different policies on the exact same input so that we can truly compare between them. Note that each test instance has the attack info (victim, attacker, announcements), number of attackers, policy to defend with, the percent adoption, and extra bash arguments (for development of extrapolator). p_iter is legacy code but haven't had enough unit tests or the time to remove it.
 
+2. For each test, we check if it is deterministic and if we have selected a seeded trial. If we have, then we skip straight to that trial and run nothing else. 
+3. For each test, we run the test. This takes place in [test.py](https://github.com/jfuruness/lib_bgp_data/blob/master/lib_bgp_data/simulations/simulator/data_point_info/test.py).
 
+When we run the test, we do the folowing:
+1. Set the progress bar to show correct test info
+2. Change the routing policy to be the correct policy for the test
+3. Run the extrapolator
+4. For the number of rounds we specify, store the output of the extrapolator for that round.
 
+Steps 3 and 4 need further elaboration.
+Running of the extrapolator takes place in [simulation_extrapolator.py](https://github.com/jfuruness/lib_bgp_data/blob/master/lib_bgp_data/extrapolator/wrappers/simulation_extrapolator_wrapper/simulation_extrapolator_wrapper.py) or whatever child class of this extrapolator class. This class merely runs the [extrapolator engine](https://github.com/c-morris/BGPExtrapolator) with the proper bash arguments. The output is stored in extrapolator_results_raw_round_1 or round_x.
 
+Now that we have the raw output of the extrapolator (the local RIB), we generate the forwarding table in [tables.py](https://github.com/jfuruness/lib_bgp_data/blob/master/lib_bgp_data/extrapolator/wrappers/simulation_extrapolator_wrapper/tables.py) and save it to simulation_extrapolator_forwarding_round_1 or round_x. We do this in short by taking the most specific prefix in each prefix group. Specifically:
+```
+CREATE UNLOGGED TABLE {self.name} AS (
+                   SELECT exr1.*
+                    FROM {db.name} exr1
+                    LEFT JOIN {db.name} exr2
+                        ON exr1.asn = exr2.asn AND exr1.prefix >> exr2.prefix
+                    WHERE exr2.asn IS NULL);
+```
 
+After we have the forwarding table, we go back to the test class. This now calls the store method [here](https://github.com/jfuruness/lib_bgp_data/blob/master/lib_bgp_data/simulations/simulator/subtables/output_subtables.py). This is basically just a wrapper class around the three tables that we have for ASes (edge, etc, top_100). For each of these tables, the data is generated from the forwarding tables and stored.
 
+NOTE: for all the steps below, we do not count the attacker or the victim, since this could skew our results.
 
-1. Make an API call to:
-    * http://data.caida.org/datasets/as-relationships/serial-2/
-    * Handled in _get_urls function
-    * This will return the URL of the file that we need to download
-    * In that URL we have the date of the file, which is also parsed out
-    * The serial 2 data set is used because it has multilateral peering
-    * which appears to be the more complete data set
-2. Then the Relationships_File class is then instantiated
-3. The relationship file is then downloaded
-    * This is handled in the utils.download_file function
-4. Then the file is unzipped
-    * handled by utils _unzip_bz2
-5. The relationship file is then split into two
-    * Handled in the Relationships_File class
-    * This is done because the file contains both peers and customer_provider data.
-    * The file itself is a formatted CSV with "|" delimiters
-    * Using grep and cut the relationships file is split and formatted
-    * This is done instead of regex because it is faster and simpler
-6. Then each CSV is inserted into the database
-    * The old table gets destroyed first
-    * This is handleded in the utils.csv_to_db function
-    * This is done because the file comes in CSV format
-    * Optionally data can be inserted into ROVPP tables for the ROVPP simulation
+To do this, first we get the traceback data. This is essentially the data plane information. To get this information, we essentially trace back from any AS using the recieved_from_asn column in the forwarding table to bring each announcement back to it's origin. At the origin, the announcement's recieved_from_asn is a reserved ASN that is converted to hijacked (reached attacker), not hijacked (reached victim), or blackholed (disconnected/dropped). The conversion is done using the [Data_Plane_Conditions enum](https://github.com/jfuruness/lib_bgp_data/blob/master/lib_bgp_data/simulations/enums.py). The extrapolator engine ensures that the recieved_from_asn of the origin is always labelled this way. Note this this information is also subdivided into adopting and non adopting ASes.
+
+Second, we get the control plane data. This is essentially what a network operator would see by looking at their local RIB if they deployed ROV. This functionality has not been used in a very long time, and while it most likely works, I wouldn't bother with it. Data plane is where the interesting results are and that is what matters in real life. Additionally, this is only the control plane in reference to ROV, so it may be different based on your routing policies.
+
+Third, we get the hidden hijack data. Hidden hijacks are a phenomena discussed at length in our paper: ROV++ Improved Deployable Defense Against BGP Hijacking. I'm not going to bother going over it here. To be completely honest though, this was a theory that we had that was never verified. It was assigned to another co author and before they could verify it the the paper was published against my recommendation. So I'd be really wary when considering hidden hijack data.
+
+Once we get this data, all the information is stored in a table called simulation_results. Check out [this file](https://github.com/jfuruness/lib_bgp_data/blob/master/lib_bgp_data/simulations/simulator/tables.py) for the schema, way too long to copy paste here. And yes I know it should be multiple tables, but I've never had the time to refactor this code.
+
 # Usage
 * [Table of contents](#table-of-contents)
+
+NOTE: You will definitely need to read the long description to be able to understand how to use this properly. At least up until discussing the arguments.
 
 ## From the Command Line
 Best way:
 ```bash
-lib_bgp_data --relationships_parser
+lib_bgp_data --simulator
 ```
 For debugging:
 ```bash
-lib_bgp_data --relationships_parser --debug
+lib_bgp_data --simulator --debug
 ```
 This example must be run over the package, so cd into one directory above that package
 ```bash
-python3 -m lib_bgp_data --relationships_parser
+python3 -m lib_bgp_data --simulator
 ```
 ## From a Script:
-Initializing the Relationships Parser:
-The Defaults for the Relationships Parser are:
-
-| Parameter    | Default                             | Description                                                                                                       |
-|--------------|-------------------------------------|-------------------------------------------------------------------------------------------------------------------|
-| name         | ```self.__class__.__name__```     | The purpose of this is to make sure when we clean up paths at the end it doesn't delete files from other parsers. |
-| path         | ```"/tmp/bgp_{}".format(name)```     | Not used                                                                                         |
-| csv_dir      | ```"/dev/shm/bgp_{}".format(name)``` | Path for CSV files, located in RAM                                                                                |
-| stream_level | ```logging.INFO```                        | Logging level for printing                                                                                        |
-| section | ```"bgp"  ```                      | database section to use                                                                                      |
-> Note that any one of the above attributes can be changed or all of them can be changed in any combination
 
 
-To initialize Relationships_Parser with default values:
+To initialize Simulator with default values:
 ```python
-from lib_bgp_data import Relationships_Parser
-relationships_parser = Relationships_Parser()
+from lib_bgp_data import Simulator
+simulator = Simulator()
 ```                 
-To initialize Relationships_Parser with custom path, CSV directory, and logging level and database section:
+To initialize Simulator with custom path, CSV directory, and logging level and database section:
 ```python
 from logging import DEBUG
-from lib_bgp_data import Relationships_Parser
-relationships_parser = Relationships_Parser(path="/my_custom_path",
-                                            csv_dir="/my_custom_csv_dir",
-                                            stream_level=DEBUG.
-                                            section="mydatabasesection")
+from lib_bgp_data import Simulator
+simulator = Simulator(path="/my_custom_path",
+                      csv_dir="/my_custom_csv_dir",
+                      stream_level=DEBUG.
+                      section="mydatabasesection")
 ```
-Running the Relationships_Parser:
 
-To run the Relationships Parser with defaults:
-```python
-from lib_bgp_data import Relationships_Parser
-Relationships_Parser().run()
+Running the Simulator for ROV++ Sims:
+
 ```
-To run the Relationships Parser for with a specific URL:
-```python
-from lib_bgp_data import Relationships_Parser
-Relationships_Parser().run(url="my_specific_url")
+from lib_bgp_data import Simulator
+# Attack classes
+from lib_bgp_data import Subprefix_Hijack, Prefix_Hijack
+# Adopt policies
+from lib_bgp_data import Non_Default_Policies as Pols
+
+sim = Simulator()
+sim.run(percents=[0,5,10,20,40,60,80,100],
+        num_trials=10,
+        seeded_trial=None,
+        deterministic=False,
+        attack_types=[Subprefix_Hijack, Prefix_Hijack],
+        adopt_policies=[Pols.ROVPP_V1, Pols.ROVPP_V2, Pols.ROVPP_V3],
+        rounds=1,
+        edge_hijack=True,
+        etc_hijack=True,
+        top_100_hijacks=False,
+        # Only needs to be true the first time this is run
+        redownload_base_data=True)
 ```
 
 # Design Choices
 * [Table of contents](#table-of-contents)
-* CSV insertion is done because the relationships file is a CSV
-* Dates are stored and checked to prevent redoing old work
-* An enum was used to make the code cleaner in relationship_file
-    * Classes are more messy in this case
+* See [long-description](#long-description)
+
 # Table Schema
 * [Table of contents](#table-of-contents)
-* These tables contains information on the relationship data retrieved from http://data.caida.org/datasets/as-relationships/serial-2/
-* Unlogged tables are used for speed
-#### provider_customers Table Schema:
-* [Relationships Table Schema](#table-schema)
 
-* Contains data for customer provider pairs
-* provider_as: Provider ASN *(bigint)*
-* customer_as: Customer ASN (*bigint)*
-* Create Table SQL:
-    ```
-    CREATE UNLOGGED TABLE IF NOT EXISTS
-        provider_customers (
-            provider_as bigint,
-            customer_as bigint
-        );
-    ```
-#### peers Table Schema:
-* [Relationships Table Schema](#table-schema)
-
-* Contains data for peer pairs
-* peer_as_1: An ASN that is a peer *(bigint)*
-* peer_as_2: An ASN that is another peer *(bigint)*
-* Create Table SQL:
-    ```
-    CREATE UNLOGGED TABLE IF NOT EXISTS
-        peers (
-            peer_as_1 bigint,
-            peer_as_2 bigint
-        );
-    ```
-#### ASes Table Schema:
-* [Relationships Table Schema](#table-schema)
-
-* Contains data for peer pairs
-* asn: An ASN *(bigint)*
-* as_type: An AS type to indicate policy it adopts, such as ROV, ROV++, etc. Used for ROV++. Numbers are from an enum called Policies. Numbers are used for faster SQL joins *(bigint)*
-* Create Table SQL:
-    ```
-        CREATE UNLOGGED TABLE IF NOT EXISTS ases AS (
-                 SELECT customer_as AS asn, 'bgp' AS as_type,
-                    FALSE AS impliment FROM (
-                     SELECT DISTINCT customer_as FROM provider_customers
-                     UNION SELECT DISTINCT provider_as FROM provider_customers
-                     UNION SELECT DISTINCT peer_as_1 FROM peers
-                     UNION SELECT DISTINCT peer_as_2 FROM peers) union_temp
-                 );
-    ```
-##### as_connectivity Table Schema:
-* [Relationships Table Schema](#table-schema)
-
-* Contains connectivity information for all ASes
-* asn: An ASes ASN *(bigint)*
-* connectivity: number of customers + number of peers *(integer)*
-* Create Table SQL:
-    ```
-    CREATE UNLOGGED TABLE IF NOT EXISTS
-              rovpp_as_connectivity AS (
-              SELECT ases.asn AS asn,
-              COALESCE(cp.connectivity, 0) + 
-                COALESCE(p1.connectivity, 0) + 
-                COALESCE(p2.connectivity, 0)
-                  AS connectivity
-              FROM rovpp_ases ases
-              LEFT JOIN (SELECT cp.provider_as AS asn,
-                         COUNT(cp.provider_as) AS connectivity
-                         FROM rovpp_customer_providers cp
-                         GROUP BY cp.provider_as) cp
-              ON ases.asn = cp.asn
-              LEFT JOIN (SELECT p.peer_as_1 AS asn,
-                         COUNT(p.peer_as_1) AS connectivity
-                         FROM rovpp_peers p GROUP BY p.peer_as_1) p1
-              ON ases.asn = p1.asn
-              LEFT JOIN (SELECT p.peer_as_2 AS asn,
-                         COUNT(p.peer_as_2) AS connectivity
-                         FROM rovpp_peers p GROUP BY p.peer_as_2) p2
-              ON ases.asn = p2.asn
-              );
-    ```    
+There are so many tables that I don't want to add this section unless someone is going to use it. Just use ```grep -R 'sql ='``` to find all the sql statements within the simulator.
