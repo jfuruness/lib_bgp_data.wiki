@@ -1,14 +1,10 @@
 # Table of Contents
 * [lib\_bgp\_data](https://github.com/jfuruness/lib_bgp_data/wiki)
 * [Simulations](https://github.com/jfuruness/lib_bgp_data/wiki/Simulations)
-* [Short Description](#short-description)
-* [Long Description](#long-description)
+* [Description](#description)
 
-# Short Description
+# Description
 How to create a new routing policy to run during the simulations
-
-# Long Description
-* [Table of contents](#table-of-contents)
 
 To start with, add a new policy entry to  [routing policies enum](https://github.com/jfuruness/lib_bgp_data/blob/ab44b5eb94b49ea5063d97ccbc079dc1f34e4c7c/lib_bgp_data/simulations/enums.py#L19). This will signify your new routing policy.
 
