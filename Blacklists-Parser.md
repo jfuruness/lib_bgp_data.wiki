@@ -2,4 +2,4 @@
 
 [Collectors](https://github.com/jfuruness/lib_bgp_data/wiki/Collectors)
 
-Edit later
+TODO: Shpetner, edit this.
