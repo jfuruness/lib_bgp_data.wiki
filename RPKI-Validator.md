@@ -1,3 +1,6 @@
+# DISCLAIMER: We have found through significant unit testing that some endpoints of the RPKI Validator tool that this collector wraps around are completely broken. Specifically, the prefix origin pairs validation states. No matter the list of prefix origin pairs that you pass in, many get dropped for no reason at all. Additionally, the ones that are left have different roa states if you wait longer, and they are constantly fluctuating. See the unit tests that are marked as expected failures over this. The wrapper works fine, but the rpki validator tool itself clearly does not work.
+
+
 # Table of Contents
 * [lib\_bgp\_data](https://github.com/jfuruness/lib_bgp_data/wiki)
 * [Collectors](https://github.com/jfuruness/lib_bgp_data/wiki/Collectors)
