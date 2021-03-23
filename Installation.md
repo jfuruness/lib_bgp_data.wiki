@@ -18,7 +18,7 @@ sudo apt-get install libpq-dev
 
 6. To install
 
-   * for development (until stable release in feb 2021, do this):
+   * for development (until stable release in May 2021, do this):
 ```bash
 git clone https://github.com/jfuruness/lib_bgp_data.git
 cd lib_bgp_data
