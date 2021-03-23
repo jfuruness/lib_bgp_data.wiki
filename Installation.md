@@ -16,7 +16,7 @@ sudo apt-get install libpq-dev
 
 5. If you are on a machine that has SELinux, you are going to need to run this in a [python environment](https://github.com/jfuruness/lib_bgp_data/wiki/Python-Environments). 
 
-5.5: NOTE: To avoid the time wasted by fixing security, our bosses told us to just become root. So to do anything in this package, you must be a super user for everything.
+5.5: NOTE: You must make your own group to add all your users to. This group is used to avoid needing to be a super user for everything. Anything that has a permission error just add to this group. I'm not going to list them here since the list is changing currently. If you don't want to do this, and want to do it the insecure way, become a super user for everything, although that is definitely not recommended.
 
 6. To install
 
