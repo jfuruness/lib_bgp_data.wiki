@@ -1,7 +1,5 @@
 [lib\_bgp\_data](https://github.com/jfuruness/lib_bgp_data/wiki)
 
-* Disclaimer *: NOTE - this doc will get edited before stable release in 2021. Until then, if you need help and aren't a part of our team please feel free to email jfuruness@gmail.com.
-
 1. Ensure you meet the following [System Requirements](https://github.com/jfuruness/lib_bgp_data/wiki/System-Requirements)
 
 2. You must get the following dependencies:
@@ -33,4 +31,4 @@ pip3 install wheel --upgrade
 pip3 install lib_bgp_data --upgrade
 ```
 
-7. Optional [testing](https://github.com/jfuruness/lib_bgp_data/wiki/Testing) that will take a while. NOTE: until stable release in Feb 2021, this won't work.
+7. Optional [testing](https://github.com/jfuruness/lib_bgp_data/wiki/Testing) that will take a while. NOTE: until stable release in May 2021, this won't work.
