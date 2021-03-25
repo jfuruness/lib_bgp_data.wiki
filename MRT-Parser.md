@@ -207,6 +207,7 @@ MRT_Parser().run(start=1558974033,
 * Downloading is done and completed before parsing
     * This is done to ensure largest files get parsed first
     * Results in fastest time
+    * Inexistent files from Isolario are not downloaded. Caida API silently ignores these.
 * Downloading completes 100% before parsing because synchronization primitives make the program slower if downloading is done until threads are available for parsing
 * Largest files are parsed first because due to the difference in file size there is more parallelization achieved when parsing largest files first resulting in a faster overall time
 * CPUs - 1 is used for thread count since the process is CPU bound
