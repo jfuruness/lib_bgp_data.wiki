@@ -5,10 +5,16 @@
 # !WORK IN PROGRESS!
 
 # Description
-This module downloads and parses various sources for blacklisted IPs, ASNs, or ASN+CIDR range depending on the source. It uses three different files, blacklist_parser.py, blacklist_source.py, and blacklist_sources.py to do so.
+This module downloads and parses various sources for blacklisted IPs, ASNs, or ASN+CIDR range depending on the source. It uses three different python files, blacklist_parser.py, blacklist_source.py, and blacklist_sources.py to do so.
 
 
 # Using from a script:
+Basic usage:
+
+`from lib_bgp_data import MRT_Parser`
+
+# Modifying:
+Users can add new sources...<things go here>
 
 
 # Design notes
