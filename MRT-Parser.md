@@ -22,7 +22,7 @@ This submodule downloads and parses MRT Files. This is done through a series of 
     * This only returns the first dump for the time interval given
         * However, we only want one dump, multiple dumps would have data that conflicts with one another
         * For longer intervals use one BGP dump then updates
-2. Get the urls from [https://isolar.io/Isolario_MRT_data/](https://isolar.io/Isolario_MRT_data/)
+2. Get the urls from [https://www.isolario.it/Isolario_MRT_data/](https://www.isolario.it/Isolario_MRT_data/)
     * Handled in _get_mrt_urls function
     * By using the custom naming scheme we can get all the MRT files for the relevant time period
 3. Then all the mrt files are downloaded in parallel
